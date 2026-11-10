@@ -1,0 +1,98 @@
+
+================
+Title page:
+Topic: Facial emotion recognition system
+面部情绪识别系统
+
+People involved:
+我们小组成员
+
+******************
+Discuss importance: 
+1. Our project could help us to learn more about how does the human emotion affect on the mental health
+2. human-machine interaction (Like when you watch tictoc, Your phone could recognize your emotion, and push you videos that you may like)
+                          (for eg. if your emotion is sadness, your phone will push you some happiness videos)
+3. social robots: (eg. The Robot could give you emotional feedback base on your current emotion)
+4. Enhancing security monitoring capabilities: (Maybe it can be used for security and lie detector)
+
+
+Slides:
+Goal:
+Develop a system to recognize emotions (such as happiness, anger, sadness, etc.) from facial images 
+and compare the performance of different models.
+明确研究的目的：开发一个系统，通过面部图像识别情绪（如快乐、愤怒、悲伤等），并比较不同机器学习模型的性能。（这个可以再详细写些）
+
+Dataset:
+Our dataset consists of 48x48 pixel grayscale images of faces, 
+each labeled with one of seven emotions: anger, disgust, fear, happiness, sadness, surprise, and neutral.
+(For this project, we are currently randomly selecting 10% of the data set for faster analysis and modeling.)
+ FER2013 数据集由 48x48 像素的灰度人脸图像组成，每张图像都标有七种情绪之一：愤怒、厌恶、恐惧、快乐、悲伤、惊讶和中性。
+ （对于这个项目，我们目前随机选择了数据集的十分之一，以便更快地进行分析和建模。）
+
+Method:
+使用的技术和方法：
+
+数据加载和预处理：
+加载 FER2013 数据集。
+随机抽取 1/10 的数据。
+提取图像像素和情感。
+将数据分成训练集和测试集。
+
+可视化：
+显示一些带有相应情感标签的示例图像。
+
+******************
+PCA（主成分分析）：
+Use PCA to reduce the dimontion of the data
+作用：对数据进行降维，使得数据在低维空间中保留尽可能多的原始信息。通过PCA降维，可以减少特征数量，降低模型的复杂度，提高计算效率。
+******************
+t-SNE：
+Use T-SNE to visulize the reduced data
+作用：用于高维数据的降维和可视化，能够很好地保留数据的局部结构。（这里t-SNE主要用于数据的可视化，特别是用于观察聚类效果。）
+
+SVM：
+Use the SVM model to classify the data, we will also apply the gridsearch to find the best parameter 
+******************
+(C: Regularization parameter, Gamma: Kernel coefficient)
+作用：监督学习算法，用于分类问题。SVM能够有效地分类数据。这里使用了网格搜索（GridSearchCV）来找到最佳参数，并用SVM进行情绪分类。
+在 PCA 减少的数据上训练 SVM 模型。使用混淆矩阵和分类报告评估并可视化性能。
+
+******************
+CNN（卷积神经网络）：
+Use convolutional neutral network to classify the data, it contains some Convolution layers, max pooling layers 
+and dropout layers(We Randomly disconnect 20% of the neurons to reduce overfitting.)
+and dense layer
+作用：深度学习模型，特别适用于图像数据。通过卷积层、池化层和全连接层，CNN能够自动提取图像特征并进行分类。在这个项目中，CNN用于对FER2013数据集的情绪进行分类。
+构建一个具有三个卷积层、后面跟着最大池化层和密集层的CNN。
+在图像数据上训练 CNN 模型。评估 CNN 模型并使用混淆矩阵和分类报告可视化性能。
+
+Results:
+For the result, we will print the classfication report(Show the accuracy of each model on the test set) 
+and we will also have the confusion matrix to show the mapping between actual labels and predicted labels
+展示结果，包括准确率和混淆矩阵：classification report（各算法在测试集上的准确率） and confusion matrix（各算法的混淆矩阵，展示实际标签与预测标签的对应关系。）
+
+conclusion 结论：
+We may set a hypothesis (like which model is better than another one), and after we get the result, we can say that
+we accept or reject the conclution.
+
+******************
+未来的工作
+For the future work, we may increase the amount of the training data to improve the ability of the model
+also, we can optimize the hyperparameters of the model to improve the classification performance.
+Combine the advantages of multiple models to build a more powerful classifier
+Use the pre-training model to reduce the training time and improve the classification performance
+
+
+结论：比较K-means和SVM和CNN模型的性能，分析其优缺点。
+
+（下面是我打算验证的结论
+PCA和t-SNE：用于数据预处理和可视化，帮助理解数据分布情况，但不直接用于分类。
+SVM：在分类任务中表现较好，通过参数调优获得较高的准确率，但计算复杂度较高。
+CNN：在情感分类任务中表现最好，能够自动提取图像特征，实现高准确率，但训练时间较长，需要更多计算资源。）
+
+未来工作：
+数据增强：通过增加训练数据量，提升模型的泛化能力。
+超参数调优：进一步优化模型的超参数，提高分类性能。
+模型集成：结合多种模型的优势，构建更强大的分类器。
+迁移学习：利用预训练模型，减少训练时间，提高分类性能。
+
