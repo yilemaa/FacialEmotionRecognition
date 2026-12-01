@@ -19,8 +19,6 @@ This project started as a course group project on classifying **facial expressio
 
 **Motivation:** emotion recognition is useful for human-computer interaction (e.g. apps that adapt content to the user's mood), social robots that respond to emotions, and research on emotion and mental health.
 
-<!-- Add a figure here, e.g. the t-SNE plot or the CNN confusion matrix -->
-
 ## Datasets
 
 - **FER2013**: about 35,000 labeled 48×48 grayscale face images (`fer2013.csv`, also unpacked into `fer_2013/train` and `fer_2013/test`).
