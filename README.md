@@ -1,6 +1,21 @@
 # Facial Emotion Recognition
 
-A machine learning group project that classifies **facial expressions** in 48×48 grayscale images into seven emotions: *angry, disgust, fear, happy, sad, surprise, neutral*. It compares a classical pipeline (**PCA + SVM**) with a **convolutional neural network (CNN)**.
+This project started as a course group project on classifying **facial expressions** in 48×48 grayscale images into seven emotions: *angry, disgust, fear, happy, sad, surprise, neutral*. It compares a classical pipeline (**PCA + SVM**) with a **convolutional neural network (CNN)**. I wrote up the CNN experiments as a sole-author conference paper.
+
+## Publication
+
+**Yile Ma.** "Convolutional Neural Networks-based Evaluation for the FER-2013 and Revised CK+ Datasets." *2024 International Conference on Electronics and Devices, Computational Science (ICEDCS)*, IEEE, 2024. [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/10834833) · DOI: [10.1109/ICEDCS64328.2024.00020](https://doi.org/10.1109/ICEDCS64328.2024.00020)
+
+```bibtex
+@inproceedings{ma2024fer,
+  author    = {Ma, Yile},
+  title     = {Convolutional Neural Networks-based Evaluation for the {FER-2013} and Revised {CK+} Datasets},
+  booktitle = {2024 International Conference on Electronics and Devices, Computational Science (ICEDCS)},
+  publisher = {IEEE},
+  year      = {2024},
+  doi       = {10.1109/ICEDCS64328.2024.00020}
+}
+```
 
 **Motivation:** emotion recognition is useful for human-computer interaction (e.g. apps that adapt content to the user's mood), social robots that respond to emotions, and research on emotion and mental health.
 
